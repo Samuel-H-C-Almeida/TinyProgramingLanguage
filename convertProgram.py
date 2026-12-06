@@ -119,8 +119,7 @@ int main()
 
                 if varValue is None:
                     if isVarDeclared(varName):
-                        pos += 3
-                        continue
+                        pos += 4
                     else:
                         variable = {
                             "name": varName,
@@ -131,12 +130,12 @@ int main()
                         declaredVars.append(variable)
 
                         cFile.write(f"\n\t{varType} {varName};")
-                        pos += 3
+                        pos += 4
 
                 else:
                     if isVarDeclared(varName):
                         cFile.write(f"\n\t{varName} = {varValue};")
-                        pos += 4
+                        pos += 3
                     else:
                         variable = {
                             "name": varName,
@@ -147,7 +146,7 @@ int main()
                         declaredVars.append(variable)
 
                         cFile.write(f"\n\t{varType} {varName} = {varValue};")
-                        pos += 4
+                        pos += 3
 
             #Other Functions
 

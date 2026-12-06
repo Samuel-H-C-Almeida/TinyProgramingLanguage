@@ -4,9 +4,11 @@
 int main()
 {
 	int x = 3;
-	printf("%d", x);
-	printf("\n YAY\n");
+	char resposta;
+	printf("\nYAY\n");
 	printf("Letra favorita:");
+	scanf("%c", &resposta);
 	printf("\n");
+	printf("%c", resposta);
 	return 0;
 }
