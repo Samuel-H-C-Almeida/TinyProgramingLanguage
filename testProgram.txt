@@ -1,7 +1,11 @@
-declarar resposta como caracter
+declarar x como inteiro
 
-mostrar "Yoo! Are you okay?\n"
-mostrar "y/n -> "
-ler resposta
+somar 3 com 3 para x
 
-mostrar "Regardless of your answer, I'm okay :D"
+mostrar somar 3 com 4
+
+mostrar x
+
+somar x com 4
+
+mostar x

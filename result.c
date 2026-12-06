@@ -4,10 +4,7 @@
 int main()
 {
 
-	char resposta;
-	printf("Yoo! Are you okay?\n");
-	printf("y/n -> ");
-	scanf("%c", &resposta);
-	printf("Regardless of your answer, I'm okay :D");
+	printf("Herois do mar, nobre povo");
+	printf("Naçao valente e imortal");
 	return 0;
 }
