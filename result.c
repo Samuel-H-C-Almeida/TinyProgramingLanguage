@@ -1,10 +1,12 @@
-//Made with (nameOfTheLanguage :P)
+//Made with TTM(Type-To-Make) language :D
 #include <stdio.h>
-
+        
 int main()
 {
-
-	printf("Herois do mar, nobre povo");
-	printf("Naçao valente e imortal");
+	int x = 3;
+	printf("%d", x);
+	printf("\n YAY\n");
+	printf("Letra favorita:");
+	printf("\n");
 	return 0;
 }

@@ -116,7 +116,7 @@ int main()
                     cProgram.write(f"\n\t{varName} = {varValue};")
                     pos += 3
                     continue
-                else:
+                else:   
                     varsDeclared.append(varName)
                     varsTypes.append(varType)
                     cProgram.write(f"\n\t{varType} {varName} = {varValue};")
