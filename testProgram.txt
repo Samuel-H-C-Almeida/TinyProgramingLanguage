@@ -1,2 +1,7 @@
+declarar resposta como caracter
 
-mostrar "Hello, World!"
+mostrar "Yoo! Are you okay?\n"
+mostrar "y/n -> "
+ler resposta
+
+mostrar "Regardless of your answer, I'm okay :D"

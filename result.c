@@ -3,5 +3,11 @@
 
 int main()
 {
-	printf("Hello, World!");	return 0;
+
+	char resposta;
+	printf("Yoo! Are you okay?\n");
+	printf("y/n -> ");
+	scanf("%c", &resposta);
+	printf("Regardless of your answer, I'm okay :D");
+	return 0;
 }
