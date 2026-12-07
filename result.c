@@ -3,12 +3,10 @@
         
 int main()
 {
-	int x = 3;
-	char resposta;
-	printf("\nYAY\n");
-	printf("Letra favorita:");
-	scanf("%c", &resposta);
-	printf("\n");
-	printf("%c", resposta);
+	int x;
+	x = 3;
+	int h = 4;
+	x = 7;
+	printf("%d", x);
 	return 0;
 }

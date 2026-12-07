@@ -48,6 +48,13 @@ def verifyVarTypeOrValue(program, pos):
             value = valueOrType
             return "char", value
 
+def isAVar(value):
+    try:
+        float(value)
+        return 1
+    except:
+        return -1
+
 def convert(program):
     global declaredVars
 
@@ -67,7 +74,7 @@ int main()
                 if program[pos + 1].startswith('"'): #the message is a string
                     message = program[pos + 1]
                     cFile.write(f"\n\tprintf({message});") #Message already has quotes
-                    pos += 1 
+                  
                 
                 else: #The message is a variable
                     var = program[pos + 1]
@@ -86,7 +93,7 @@ int main()
                         elif varType == "char":
                             cFile.write(f"\n\tprintf(\"%c\", {varName});")
 
-                        pos += 1
+                        
                     else:
                         pos += 1 #just skips that
 
@@ -107,7 +114,7 @@ int main()
                     elif varType == "char":
                         cFile.write(f"\n\tscanf(\"%c\", &{varName});")
 
-                    pos += 1
+                    
 
                 else:
                     pos += 1 #just skips that
@@ -119,7 +126,7 @@ int main()
 
                 if varValue is None:
                     if isVarDeclared(varName):
-                        pos += 4
+                        ...
                     else:
                         variable = {
                             "name": varName,
@@ -130,12 +137,13 @@ int main()
                         declaredVars.append(variable)
 
                         cFile.write(f"\n\t{varType} {varName};")
-                        pos += 4
+                        
 
                 else:
                     if isVarDeclared(varName):
                         cFile.write(f"\n\t{varName} = {varValue};")
-                        pos += 3
+                        declaredVars[getVarPos(varName)]["value"] = varValue
+                       
                     else:
                         variable = {
                             "name": varName,
@@ -146,7 +154,42 @@ int main()
                         declaredVars.append(variable)
 
                         cFile.write(f"\n\t{varType} {varName} = {varValue};")
-                        pos += 3
+                        
+            elif program[pos] == "somar": #Similar to sum fn in python/Just sums 2 numbers
+                firstNumber = program[pos + 1] #Doesnt matter if its a number or var
+                secondNumber = program[pos + 3]
+
+                if isAVar(firstNumber) == -1 and isAVar(secondNumber) == -1: #All variables
+                    if isVarDeclared(firstNumber) and isVarDeclared(secondNumber):
+                        firstNumber = declaredVars[getVarPos(firstNumber)]["value"]
+                        secondNumber = declaredVars[getVarPos(secondNumber)]["value"]
+
+                        try:
+                            float(firstNumber)
+                            float(secondNumber)
+
+                            result = firstNumber + secondNumber
+
+                            varToStoreTheResult = program[pos + 5]
+                            if isVarDeclared(varToStoreTheResult):
+                                declaredVars[getVarPos(varToStoreTheResult)]["value"] = result
+                                resultVarName = declaredVars[getVarPos(varToStoreTheResult)]["name"]
+                                
+                                cFile.write(f"\n\t{resultVarName} = {result};")
+
+                            else:
+                                ...#Var not declared
+
+                        except:
+                            ...#Nao é um numero ou é None                    
+    
+                    else:
+                        ... #Var nao declarada
+
+                elif isAVar(firstNumber) == -1 and isinstance(secondNumber, (int, float)) or isAVar(secondNumber) and isinstance(firstNumber, (int, float)): #one of the numbers is a var
+                    ...#Continue
+
+
 
             #Other Functions
 

@@ -1,11 +1,10 @@
+declarar x como numero inteiro
 declarar x como 3
-declarar resposta como caracter
+declarar h como 4
+
+somar x com 3 para x
+somar 4 com h para h
 
 mostrar x
-mostrar "\nYAY\n"
-
-mostrar "Letra favorita: "
-ler resposta
-
 mostrar "\n"
-mostrar resposta
+mostrar h
