@@ -1,0 +1,4 @@
+declarar x como numero inteiro
+declarar x como 3
+declarar h como 4
+

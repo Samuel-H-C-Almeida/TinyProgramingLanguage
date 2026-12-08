@@ -4,7 +4,7 @@ def getProgram():
     programList = []
 
 
-    with open("testProgram.txt", "r") as program:
+    with open("TestProgram/testProgram.txt", "r") as program:
 
         for line in program.readlines():
             if line == "":

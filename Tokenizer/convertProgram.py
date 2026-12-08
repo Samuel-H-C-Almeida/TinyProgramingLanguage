@@ -58,7 +58,7 @@ def isAVar(value):
 def convert(program):
     global declaredVars
 
-    with open("result.c", "w") as cFile:
+    with open("ConvertedProgram/result.c", "w") as cFile:
 
         #Can only use main function
         cFile.write("""//Made with TTM(Type-To-Make) language :D
