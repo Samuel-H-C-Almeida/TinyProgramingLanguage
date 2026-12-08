@@ -2,8 +2,13 @@ declarar x como numero inteiro
 declarar x como 3
 declarar h como 4
 
-somar x com 3 para x
-somar 4 com h para h
+somar x com h para x
+
+somar h com 4 para x
+
+subtrair h com 5 para x
+
+somar 1 com 1 para h
 
 mostrar x
 mostrar "\n"

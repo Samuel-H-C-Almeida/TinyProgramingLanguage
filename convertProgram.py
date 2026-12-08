@@ -39,11 +39,11 @@ def verifyVarTypeOrValue(program, pos):
     #Check if it was declared the value of the variable
     try:
         value = int(valueOrType)
-        return "int", value
+        return "int", int(value)
     except:
         try:
             value = float(valueOrType)
-            return "float", value
+            return "float", float(value)
         except:
             value = valueOrType
             return "char", value
@@ -158,38 +158,102 @@ int main()
             elif program[pos] == "somar": #Similar to sum fn in python/Just sums 2 numbers
                 firstNumber = program[pos + 1] #Doesnt matter if its a number or var
                 secondNumber = program[pos + 3]
+                varToStoreTheResult = program[pos + 5]
 
-                if isAVar(firstNumber) == -1 and isAVar(secondNumber) == -1: #All variables
-                    if isVarDeclared(firstNumber) and isVarDeclared(secondNumber):
-                        firstNumber = declaredVars[getVarPos(firstNumber)]["value"]
-                        secondNumber = declaredVars[getVarPos(secondNumber)]["value"]
+                if isVarDeclared(firstNumber): #first number is a var
+                    firstNumber = declaredVars[getVarPos(firstNumber)]["value"] 
 
-                        try:
-                            float(firstNumber)
-                            float(secondNumber)
+                if isVarDeclared(secondNumber):
+                    secondNumber = declaredVars[getVarPos(secondNumber)]["value"]
 
-                            result = firstNumber + secondNumber
+                try:
+                    firstNumber = float(firstNumber) #even if its an int, float already covers that
+                    secondNumber = float(secondNumber)
 
-                            varToStoreTheResult = program[pos + 5]
-                            if isVarDeclared(varToStoreTheResult):
-                                declaredVars[getVarPos(varToStoreTheResult)]["value"] = result
-                                resultVarName = declaredVars[getVarPos(varToStoreTheResult)]["name"]
-                                
-                                cFile.write(f"\n\t{resultVarName} = {result};")
+                    result = firstNumber + secondNumber
+                    resultVarName = declaredVars[getVarPos(varToStoreTheResult)]["name"]
 
-                            else:
-                                ...#Var not declared
+                    cFile.write(f"\n\t{resultVarName} = {result};")
 
-                        except:
-                            ...#Nao é um numero ou é None                    
-    
-                    else:
-                        ... #Var nao declarada
+                    declaredVars[getVarPos(varToStoreTheResult)]["value"] = result
+                
+                except:
+                    ... #Not dealing with errors here
 
-                elif isAVar(firstNumber) == -1 and isinstance(secondNumber, (int, float)) or isAVar(secondNumber) and isinstance(firstNumber, (int, float)): #one of the numbers is a var
-                    ...#Continue
+            elif program[pos] == "subtrair": #Similar to sum fn in python/Just sums 2 numbers
+                firstNumber = program[pos + 1] #Doesnt matter if its a number or var
+                secondNumber = program[pos + 3]
+                varToStoreTheResult = program[pos + 5]
 
+                if isVarDeclared(firstNumber): #first number is a var
+                    firstNumber = declaredVars[getVarPos(firstNumber)]["value"] 
 
+                if isVarDeclared(secondNumber):
+                    secondNumber = declaredVars[getVarPos(secondNumber)]["value"]
+
+                try:
+                    firstNumber = float(firstNumber) #even if its an int, float already covers that
+                    secondNumber = float(secondNumber)
+
+                    result = firstNumber - secondNumber
+                    resultVarName = declaredVars[getVarPos(varToStoreTheResult)]["name"]
+
+                    cFile.write(f"\n\t{resultVarName} = {result};")
+
+                    declaredVars[getVarPos(varToStoreTheResult)]["value"] = result
+                
+                except:
+                    ... #Not dealing with errors here
+
+            elif program[pos] == "multiplicar": #Similar to sum fn in python/Just sums 2 numbers
+                firstNumber = program[pos + 1] #Doesnt matter if its a number or var
+                secondNumber = program[pos + 3]
+                varToStoreTheResult = program[pos + 5]
+
+                if isVarDeclared(firstNumber): #first number is a var
+                    firstNumber = declaredVars[getVarPos(firstNumber)]["value"] 
+
+                if isVarDeclared(secondNumber):
+                    secondNumber = declaredVars[getVarPos(secondNumber)]["value"]
+
+                try:
+                    firstNumber = float(firstNumber) #even if its an int, float already covers that
+                    secondNumber = float(secondNumber)
+
+                    result = firstNumber * secondNumber
+                    resultVarName = declaredVars[getVarPos(varToStoreTheResult)]["name"]
+
+                    cFile.write(f"\n\t{resultVarName} = {result};")
+
+                    declaredVars[getVarPos(varToStoreTheResult)]["value"] = result
+                
+                except:
+                    ... #Not dealing with errors here
+            
+            elif program[pos] == "dividir": #Similar to sum fn in python/Just sums 2 numbers
+                firstNumber = program[pos + 1] #Doesnt matter if its a number or var
+                secondNumber = program[pos + 3]
+                varToStoreTheResult = program[pos + 5]
+
+                if isVarDeclared(firstNumber): #first number is a var
+                    firstNumber = declaredVars[getVarPos(firstNumber)]["value"] 
+
+                if isVarDeclared(secondNumber):
+                    secondNumber = declaredVars[getVarPos(secondNumber)]["value"]
+
+                try:
+                    firstNumber = float(firstNumber) #even if its an int, float already covers that
+                    secondNumber = float(secondNumber)
+
+                    result = firstNumber / secondNumber
+                    resultVarName = declaredVars[getVarPos(varToStoreTheResult)]["name"]
+
+                    cFile.write(f"\n\t{resultVarName} = {result};")
+
+                    declaredVars[getVarPos(varToStoreTheResult)]["value"] = result
+                
+                except:
+                    ... #Not dealing with errors here
 
             #Other Functions
 
