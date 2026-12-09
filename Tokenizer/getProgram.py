@@ -5,7 +5,6 @@ def getProgram():
 
 
     with open("CodeEditor/program.txt", "r") as program:
-        print(program.readlines)
 
         for line in program.readlines():
             if line == "":
@@ -44,7 +43,7 @@ def getProgram():
                 for part in parts:
                     programList.append(part.strip())
 
-            elif line.startswith("somar") or line.startswith("subtrair") or line.startswith("multiplicar") or line.startswith("subtrair"): #any aritmethic operation
+            elif line.startswith("somar") or line.startswith("subtrair") or line.startswith("multiplicar") or line.startswith("dividir"): #any aritmethic operation
                 parts = line.split(" ")
                 
                 for part in parts:

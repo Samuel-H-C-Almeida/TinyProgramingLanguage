@@ -7,9 +7,8 @@ def runCode():
     code = codeInput.get("1.0", "end")
 
     #Converts to a file
-    file = open("codeEditor/program.txt", "w")
-    file.write(code)
-    file.close
+    with open("CodeEditor/program.txt", "w") as file:
+        file.write(code)
 
     #Sends it to the Interpreter
     interpreter()

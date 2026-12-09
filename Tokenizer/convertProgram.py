@@ -27,10 +27,7 @@ def verifyVarTypeOrValue(program, pos):
     valueOrType = program[pos+3]
     
     #Check if it was declared the type of the variable
-    if valueOrType == "numero" and program[pos+4] == "inteiro": #Format: definir x como numero inteiro/real
-        return "int", None
-    
-    elif valueOrType == "numero" and program[pos+4] == "real":
+    if valueOrType == "numero": #Format: definir x como numero 
         return "float", None
     
     elif valueOrType == "texto" or valueOrType == "caracter":
@@ -38,15 +35,11 @@ def verifyVarTypeOrValue(program, pos):
     
     #Check if it was declared the value of the variable
     try:
-        value = int(valueOrType)
-        return "int", int(value)
+        value = float(valueOrType)
+        return "float", float(value)
     except:
-        try:
-            value = float(valueOrType)
-            return "float", float(value)
-        except:
-            value = valueOrType
-            return "char", value
+        value = valueOrType
+        return "char", value
 
 def isAVar(value):
     try:
@@ -84,15 +77,11 @@ int main()
                         varName = declaredVars[varListPos]["name"]
                         varType = declaredVars[varListPos]["type"]   
 
-                        if varType == "int":
-                            cFile.write(f"\n\tprintf(\"%d\", {varName});")
-
-                        elif varType == "float":
+                        if varType == "float":
                             cFile.write(f"\n\tprintf(\"%f\", {varName});")
 
                         elif varType == "char":
                             cFile.write(f"\n\tprintf(\"%c\", {varName});")
-
                         
                     else:
                         pos += 1 #just skips that
@@ -105,10 +94,7 @@ int main()
                     varType = declaredVars[varListPos]["type"]
                     varName = declaredVars[varListPos]["name"]
 
-                    if varType == "int":
-                        cFile.write(f"\n\tscanf(\"%d\", &{varName});")
-
-                    elif varType == "float":
+                    if varType == "float":
                         cFile.write(f"\n\tscanf(\"%f\", &{varName});")
 
                     elif varType == "char":
