@@ -1,5 +1,6 @@
 import tkinter as tk
 import ttkbootstrap as ttk
+from Interpreter.interpreter import interpreter
 
 def runCode():
     #Gets code from textbox
@@ -10,6 +11,9 @@ def runCode():
         file.write(code)
 
     #Sends it to the Interpreter
+    interpreter() #Gets the program and converts it
+        
+
 
 window = ttk.Window(themename="darkly")
 window.title("TTM - Code Editor")
