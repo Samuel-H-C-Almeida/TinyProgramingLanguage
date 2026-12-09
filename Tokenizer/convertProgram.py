@@ -1,5 +1,3 @@
-#A list of dicts that will store all the declared variables with their datatype
-declaredVars = []
 
 """
 variable = {
@@ -49,7 +47,9 @@ def isAVar(value):
         return -1
 
 def convert(program):
+    #A list of dicts that will store all the declared variables with their datatype
     global declaredVars
+    declaredVars = []
 
     with open("ConvertedProgram/result.c", "w") as cFile:
 
@@ -141,7 +141,8 @@ int main()
 
                         cFile.write(f"\n\t{varType} {varName} = {varValue};")
                         
-            elif program[pos] == "somar": #Similar to sum fn in python/Just sums 2 numbers
+            elif program[pos] == "somar" or program[pos] == "subtrair" or program[pos] == "multiplicar" or program[pos] == "dividir": 
+                #Aritmethic operations
                 firstNumber = program[pos + 1] #Doesnt matter if its a number or var
                 secondNumber = program[pos + 3]
                 varToStoreTheResult = program[pos + 5]
@@ -156,57 +157,16 @@ int main()
                     firstNumber = float(firstNumber) #even if its an int, float already covers that
                     secondNumber = float(secondNumber)
 
-                    result = firstNumber + secondNumber
-                    resultVarName = declaredVars[getVarPos(varToStoreTheResult)]["name"]
+                    match program[pos]:
+                        case "somar":
+                            result = firstNumber + secondNumber
+                        case "subtrair":
+                            result = firstNumber - secondNumber
+                        case "multiplicar":
+                            result = firstNumber * secondNumber
+                        case "dividir":
+                            result = firstNumber / secondNumber
 
-                    cFile.write(f"\n\t{resultVarName} = {result};")
-
-                    declaredVars[getVarPos(varToStoreTheResult)]["value"] = result
-                
-                except:
-                    ... #Not dealing with errors here
-
-            elif program[pos] == "subtrair": #Similar to sum fn in python/Just sums 2 numbers
-                firstNumber = program[pos + 1] #Doesnt matter if its a number or var
-                secondNumber = program[pos + 3]
-                varToStoreTheResult = program[pos + 5]
-
-                if isVarDeclared(firstNumber): #first number is a var
-                    firstNumber = declaredVars[getVarPos(firstNumber)]["value"] 
-
-                if isVarDeclared(secondNumber):
-                    secondNumber = declaredVars[getVarPos(secondNumber)]["value"]
-
-                try:
-                    firstNumber = float(firstNumber) #even if its an int, float already covers that
-                    secondNumber = float(secondNumber)
-
-                    result = firstNumber - secondNumber
-                    resultVarName = declaredVars[getVarPos(varToStoreTheResult)]["name"]
-
-                    cFile.write(f"\n\t{resultVarName} = {result};")
-
-                    declaredVars[getVarPos(varToStoreTheResult)]["value"] = result
-                
-                except:
-                    ... #Not dealing with errors here
-
-            elif program[pos] == "multiplicar": #Similar to sum fn in python/Just sums 2 numbers
-                firstNumber = program[pos + 1] #Doesnt matter if its a number or var
-                secondNumber = program[pos + 3]
-                varToStoreTheResult = program[pos + 5]
-
-                if isVarDeclared(firstNumber): #first number is a var
-                    firstNumber = declaredVars[getVarPos(firstNumber)]["value"] 
-
-                if isVarDeclared(secondNumber):
-                    secondNumber = declaredVars[getVarPos(secondNumber)]["value"]
-
-                try:
-                    firstNumber = float(firstNumber) #even if its an int, float already covers that
-                    secondNumber = float(secondNumber)
-
-                    result = firstNumber * secondNumber
                     resultVarName = declaredVars[getVarPos(varToStoreTheResult)]["name"]
 
                     cFile.write(f"\n\t{resultVarName} = {result};")
@@ -216,30 +176,6 @@ int main()
                 except:
                     ... #Not dealing with errors here
             
-            elif program[pos] == "dividir": #Similar to sum fn in python/Just sums 2 numbers
-                firstNumber = program[pos + 1] #Doesnt matter if its a number or var
-                secondNumber = program[pos + 3]
-                varToStoreTheResult = program[pos + 5]
-
-                if isVarDeclared(firstNumber): #first number is a var
-                    firstNumber = declaredVars[getVarPos(firstNumber)]["value"] 
-
-                if isVarDeclared(secondNumber):
-                    secondNumber = declaredVars[getVarPos(secondNumber)]["value"]
-
-                try:
-                    firstNumber = float(firstNumber) #even if its an int, float already covers that
-                    secondNumber = float(secondNumber)
-
-                    result = firstNumber / secondNumber
-                    resultVarName = declaredVars[getVarPos(varToStoreTheResult)]["name"]
-
-                    cFile.write(f"\n\t{resultVarName} = {result};")
-
-                    declaredVars[getVarPos(varToStoreTheResult)]["value"] = result
-                
-                except:
-                    ... #Not dealing with errors here
 
             #Other Functions
 
