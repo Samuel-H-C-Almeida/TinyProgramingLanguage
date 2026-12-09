@@ -7,13 +7,17 @@ def runCode():
     code = codeInput.get("1.0", "end")
 
     #Converts to a file
-    with open("codeEditor/program.txt", "w") as file:
+    with open("CodeEditor/program.txt", "w") as file:
         file.write(code)
 
     #Sends it to the Interpreter
+<<<<<<< HEAD
     interpreter() #Gets the program and converts it
         
 
+=======
+    interpreter()
+>>>>>>> 9cae7a49a0ec35fce0a7035059bf608ec6129fc5
 
 window = ttk.Window(themename="darkly")
 window.title("TTM - Code Editor")

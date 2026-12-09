@@ -1,0 +1,7 @@
+declarar x como numero
+declarar y como 3
+declarar z como 5.6
+
+somar z com y para x
+
+mostrar x
