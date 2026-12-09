@@ -4,7 +4,8 @@ def getProgram():
     programList = []
 
 
-    with open("TestProgram/testProgram.txt", "r") as program:
+    with open("CodeEditor/program.txt", "r") as program:
+        print(program.readlines)
 
         for line in program.readlines():
             if line == "":

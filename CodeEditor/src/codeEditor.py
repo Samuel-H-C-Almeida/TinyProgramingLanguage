@@ -1,15 +1,18 @@
 import tkinter as tk
 import ttkbootstrap as ttk
+from Interpreter.interpreter import interpreter
 
 def runCode():
     #Gets code from textbox
     code = codeInput.get("1.0", "end")
 
     #Converts to a file
-    with open("codeEditor/program.txt", "w") as file:
-        file.write(code)
+    file = open("codeEditor/program.txt", "w")
+    file.write(code)
+    file.close
 
     #Sends it to the Interpreter
+    interpreter()
 
 window = ttk.Window(themename="darkly")
 window.title("TTM - Code Editor")

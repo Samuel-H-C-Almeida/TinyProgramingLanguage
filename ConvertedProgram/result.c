@@ -3,8 +3,5 @@
         
 int main()
 {
-	int x;
-	x = 3;
-	int h = 4;
 	return 0;
 }
