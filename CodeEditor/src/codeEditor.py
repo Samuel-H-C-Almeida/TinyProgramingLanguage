@@ -17,8 +17,35 @@ def runCode():
 
     #Sends it to the Interpreter
     interpreter() #Gets the program and converts it
-        
 
+#Highlighting words like in a vsCode for example
+wordsToHighlight = {
+    "mostrar": "red",
+    "declarar": "blue",
+    "ler": "red",
+    "somar": "green",
+    "subtrair": "green",
+    "multiplicar": "green",
+    "dividir": "green"
+}
+
+def highlightKeyWords(event):
+    for word in wordsToHighlight:
+        codeInput.tag_remove(word, "1.0", tk.END)
+
+        pos = "1.0"
+
+        while True:
+            pos = codeInput.search(word, pos, stopindex="end", nocase=True)
+
+            if not pos:
+                break
+
+            end = f"{pos}+{len(word)}c"
+            codeInput.tag_add(word, pos, end)
+            pos = end
+
+    
 window = ttk.Window(themename="darkly")
 window.title("TTM - Code Editor")
 window.geometry("1280x720")
@@ -39,6 +66,12 @@ codeInput = tk.Text(window,
                     fg=FONT_COLOR,
                     font=codeInputFont)
 codeInput.configure(insertbackground="white") #make the type cursor white
+
+#Changes the Font color of the keywords such as mostrar, ler, etc
+for word, color in wordsToHighlight.items():
+    codeInput.tag_configure(word, foreground=color, font=codeInputFont)
+
+codeInput.bind("<KeyRelease>", highlightKeyWords)
 
 runButton = tk.Button(window,
                       text="Run",
