@@ -1,10 +1,13 @@
-declarar x como 3
-declarar y como 1
-declarar resultado como numero
+mostrar "Hello World!"
 
-somar x com y para resultado
-subtrair x com y para resultado
-multiplicar x com y para resultado
-somar x com y para resultado
+declarar x como 3123
 
-mostrar resultado
+somar 3 com x para x
+
+se 3 for maior que 12
+entao
+mostrar 3
+senao se 3 for igual a 4
+ler 12
+senao
+mostrar 4

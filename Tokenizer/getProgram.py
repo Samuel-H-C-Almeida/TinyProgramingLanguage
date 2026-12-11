@@ -48,7 +48,7 @@ def getProgram():
                 for part in parts:
                     programList.append(part.strip())
 
-            elif line.startswith("se"): #if then else
+            elif line.startswith("se") or line.startswith("entao") or line.startswith("senao"): #if then else
                 parts = line.split(" ")
                                 
                 for part in parts:
