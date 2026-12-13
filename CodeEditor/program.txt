@@ -1,13 +1,29 @@
-mostrar "Hello World!"
+declarar x como numero
+declarar y como numero
+declarar resultado como numero
 
-declarar x como 3123
+mostrar "Digite o primeiro numero: "
+ler x
 
-somar 3 com x para x
+mostrar "\n Digite o segundo numero: "
+ler y
 
-se 3 for maior que 12
-entao
-mostrar 3
-senao se 3 for igual a 4
-ler 12
-senao
-mostrar 4
+somar x com y para resultado
+mostrar "\nSoma: "
+mostrar resultado
+
+subtrair x com y para resultado
+mostrar "\nSubtracao: "
+mostrar resultado
+
+multiplicar x com y para resultado
+mostrar "\nMultiplicacao: "
+mostrar resultado
+
+dividir x com y para resultado
+mostrar "\nDivisao: "
+mostrar resultado
+
+
+
+

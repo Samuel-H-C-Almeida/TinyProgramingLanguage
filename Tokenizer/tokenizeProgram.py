@@ -6,6 +6,7 @@ token = {
     "name": "",
     "value": "",
     "valueType": "",
+    "line": int
 }
 """
 
@@ -13,6 +14,7 @@ def tokenize():
     tokens = [] #List to store all the tokens
 
     with open("CodeEditor/program.txt", "r") as program:
+        line = 0
         for instruction in program.readlines():
             tokenType = None
             tokenName = None
@@ -130,11 +132,13 @@ def tokenize():
             else: #Not a valid function
                 continue
 
+            line += 1
             token = {
                 "type": tokenType,
                 "name": tokenName,
                 "value": tokenValue,
                 "valueType": tokenValueType,
+                "line": line
             }
 
             tokens.append(token)

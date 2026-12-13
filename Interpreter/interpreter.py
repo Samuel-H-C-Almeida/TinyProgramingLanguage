@@ -1,5 +1,5 @@
 #from Tokenizer.getProgram import getProgram
-from Tokenizer.convertProgram import convert
+from Tokenizer.converter import convert
 from Tokenizer.tokenizeProgram import tokenize
 from Parser.checkErrors import checkErrors
 
@@ -9,7 +9,7 @@ def interpreter():
     tokenize()
 
     #Checking for errors, parsing
-    checkErrors(program)
+    #checkErrors(program)
 
     #Converting the TTM(Type to make) code into C
-    convert(program)
+    convert()

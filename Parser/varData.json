@@ -1,0 +1,17 @@
+[
+    {
+        "name": "x",
+        "type": "float",
+        "value": 3
+    },
+    {
+        "name": "y",
+        "type": "float",
+        "value": null
+    },
+    {
+        "name": "resultado",
+        "type": "float",
+        "value": null
+    }
+]
