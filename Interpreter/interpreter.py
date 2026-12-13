@@ -1,10 +1,12 @@
-from Tokenizer.getProgram import getProgram
+#from Tokenizer.getProgram import getProgram
 from Tokenizer.convertProgram import convert
+from Tokenizer.tokenizeProgram import tokenize
 from Parser.checkErrors import checkErrors
 
 def interpreter():
     #Getting the code to work with
-    program = getProgram()
+    #program = getProgram()
+    tokenize()
 
     #Checking for errors, parsing
     checkErrors(program)

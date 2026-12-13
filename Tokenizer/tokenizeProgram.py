@@ -1,3 +1,5 @@
+import json
+
 """
 token = {
     "type": "",
@@ -137,4 +139,7 @@ def tokenize():
 
             tokens.append(token)
 
-    return tokens
+    
+    #return tokens
+    with open("Tokenizer/programTokens.json", "w") as file:
+        json.dump(tokens, file, indent=2)

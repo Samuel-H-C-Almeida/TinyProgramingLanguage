@@ -1,0 +1,84 @@
+[
+  {
+    "type": "KEYWORD",
+    "name": "mostrar",
+    "value": "Hello World!",
+    "valueType": null
+  },
+  {
+    "type": "BLANKSPACE",
+    "name": null,
+    "value": null,
+    "valueType": null
+  },
+  {
+    "type": "VAR",
+    "name": "x",
+    "value": "3123",
+    "valueType": "NUMBER"
+  },
+  {
+    "type": "BLANKSPACE",
+    "name": null,
+    "value": null,
+    "valueType": null
+  },
+  {
+    "type": "KEYWORD",
+    "name": "somar",
+    "value": [
+      "3",
+      "x",
+      "x\n"
+    ],
+    "valueType": "NUMBER"
+  },
+  {
+    "type": "BLANKSPACE",
+    "name": null,
+    "value": null,
+    "valueType": null
+  },
+  {
+    "type": "KEYWORD",
+    "name": "se",
+    "value": "for maior que 12\n",
+    "valueType": null
+  },
+  {
+    "type": "KEYWORD",
+    "name": "entao",
+    "value": null,
+    "valueType": null
+  },
+  {
+    "type": "KEYWORD",
+    "name": "mostrar",
+    "value": "3",
+    "valueType": "VAR"
+  },
+  {
+    "type": "KEYWORD",
+    "name": "senao se",
+    "value": "se 3 for igual a 4\n",
+    "valueType": null
+  },
+  {
+    "type": "KEYWORD",
+    "name": "ler",
+    "value": "12",
+    "valueType": "VAR"
+  },
+  {
+    "type": "KEYWORD",
+    "name": "senao",
+    "value": null,
+    "valueType": null
+  },
+  {
+    "type": "KEYWORD",
+    "name": "mostrar",
+    "value": "4",
+    "valueType": "VAR"
+  }
+]
