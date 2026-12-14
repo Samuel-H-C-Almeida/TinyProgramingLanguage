@@ -8,8 +8,8 @@ def interpreter():
     #program = getProgram()
     tokenize()
 
-    #Checking for errors, parsing
-    #checkErrors(program)
+    #Checking for errors, parsing / in this case it will only store variables
+    checkErrors()
 
     #Converting the TTM(Type to make) code into C
     convert()
