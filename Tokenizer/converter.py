@@ -126,7 +126,7 @@ def convert():
                         case "float":
                             cFile.write(f'\n\tscanf("%f", &{varName});')
                         case "char":
-                            cFile.write(f'\n\tscanf("%c", &{varName});')
+                            cFile.write(f'\n\tscanf(" %c", &{varName});')
 
                 case "somar":
                     firstNumber = token["value"][0].strip()
