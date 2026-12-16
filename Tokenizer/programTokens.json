@@ -1,23 +1,23 @@
 [
   {
-    "type": "VAR",
-    "name": "x",
-    "value": null,
-    "valueType": "VARNUMBER",
+    "type": "KEYWORD",
+    "name": "mostrar",
+    "value": "Test Zone!",
+    "valueType": null,
     "line": 1
   },
   {
-    "type": "VAR",
-    "name": "y",
+    "type": "BLANKSPACE",
+    "name": null,
     "value": null,
-    "valueType": "VARNUMBER",
+    "valueType": null,
     "line": 2
   },
   {
-    "type": "VAR",
-    "name": "resultado",
+    "type": "BLANKSPACE",
+    "name": null,
     "value": null,
-    "valueType": "VARNUMBER",
+    "valueType": null,
     "line": 3
   },
   {
@@ -26,196 +26,5 @@
     "value": null,
     "valueType": null,
     "line": 4
-  },
-  {
-    "type": "KEYWORD",
-    "name": "mostrar",
-    "value": "Digite o primeiro numero: ",
-    "valueType": null,
-    "line": 5
-  },
-  {
-    "type": "KEYWORD",
-    "name": "ler",
-    "value": "x",
-    "valueType": "VAR",
-    "line": 6
-  },
-  {
-    "type": "BLANKSPACE",
-    "name": null,
-    "value": null,
-    "valueType": null,
-    "line": 7
-  },
-  {
-    "type": "KEYWORD",
-    "name": "mostrar",
-    "value": "\\n Digite o segundo numero: ",
-    "valueType": null,
-    "line": 8
-  },
-  {
-    "type": "KEYWORD",
-    "name": "ler",
-    "value": "y",
-    "valueType": "VAR",
-    "line": 9
-  },
-  {
-    "type": "BLANKSPACE",
-    "name": null,
-    "value": null,
-    "valueType": null,
-    "line": 10
-  },
-  {
-    "type": "KEYWORD",
-    "name": "somar",
-    "value": [
-      "x",
-      "y",
-      "resultado\n"
-    ],
-    "valueType": "NUMBER",
-    "line": 11
-  },
-  {
-    "type": "KEYWORD",
-    "name": "mostrar",
-    "value": "\\nSoma: ",
-    "valueType": null,
-    "line": 12
-  },
-  {
-    "type": "KEYWORD",
-    "name": "mostrar",
-    "value": "resultado",
-    "valueType": "VAR",
-    "line": 13
-  },
-  {
-    "type": "BLANKSPACE",
-    "name": null,
-    "value": null,
-    "valueType": null,
-    "line": 14
-  },
-  {
-    "type": "KEYWORD",
-    "name": "subtrair",
-    "value": [
-      "x",
-      "y",
-      "resultado\n"
-    ],
-    "valueType": "NUMBER",
-    "line": 15
-  },
-  {
-    "type": "KEYWORD",
-    "name": "mostrar",
-    "value": "\\nSubtracao: ",
-    "valueType": null,
-    "line": 16
-  },
-  {
-    "type": "KEYWORD",
-    "name": "mostrar",
-    "value": "resultado",
-    "valueType": "VAR",
-    "line": 17
-  },
-  {
-    "type": "BLANKSPACE",
-    "name": null,
-    "value": null,
-    "valueType": null,
-    "line": 18
-  },
-  {
-    "type": "KEYWORD",
-    "name": "multiplicar",
-    "value": [
-      "x",
-      "y",
-      "resultado\n"
-    ],
-    "valueType": "NUMBER",
-    "line": 19
-  },
-  {
-    "type": "KEYWORD",
-    "name": "mostrar",
-    "value": "\\nMultiplicacao: ",
-    "valueType": null,
-    "line": 20
-  },
-  {
-    "type": "KEYWORD",
-    "name": "mostrar",
-    "value": "resultado",
-    "valueType": "VAR",
-    "line": 21
-  },
-  {
-    "type": "BLANKSPACE",
-    "name": null,
-    "value": null,
-    "valueType": null,
-    "line": 22
-  },
-  {
-    "type": "KEYWORD",
-    "name": "dividir",
-    "value": [
-      "x",
-      "y",
-      "resultado\n"
-    ],
-    "valueType": "NUMBER",
-    "line": 23
-  },
-  {
-    "type": "KEYWORD",
-    "name": "mostrar",
-    "value": "\\nDivisao: ",
-    "valueType": null,
-    "line": 24
-  },
-  {
-    "type": "KEYWORD",
-    "name": "mostrar",
-    "value": "resultado",
-    "valueType": "VAR",
-    "line": 25
-  },
-  {
-    "type": "BLANKSPACE",
-    "name": null,
-    "value": null,
-    "valueType": null,
-    "line": 26
-  },
-  {
-    "type": "BLANKSPACE",
-    "name": null,
-    "value": null,
-    "valueType": null,
-    "line": 27
-  },
-  {
-    "type": "BLANKSPACE",
-    "name": null,
-    "value": null,
-    "valueType": null,
-    "line": 28
-  },
-  {
-    "type": "BLANKSPACE",
-    "name": null,
-    "value": null,
-    "valueType": null,
-    "line": 29
   }
 ]

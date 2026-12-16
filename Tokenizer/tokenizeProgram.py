@@ -49,27 +49,25 @@ def tokenize():
                 tokenValue = f"{variable.strip()}"
                 tokenValueType = "VAR"
 
-            elif instruction.startswith("declarar"): #Declaring a Variable
-                variable = instruction.split(" ")[1]
-                
+            
+            elif instruction.startswith("declarar"):
+                variable = instruction.split()[1]
+                valueOrType = instruction.split()[3].strip()
+
                 tokenType = "VAR"
-                tokenName = f"{variable.strip()}"
+                tokenName = variable
 
-                valueOrType = instruction.split(" ")[3].strip()
-
-                try:
-                    tokenValueType = "NUMBER"
-                    tokenValue = f"{instruction.split(" ")[3].strip()}"
-                except:
-                    ...
-                
                 if valueOrType == "numero":
                     tokenValueType = "VARNUMBER"
                     tokenValue = None
 
                 elif valueOrType == "caracter":
                     tokenValueType = "VARCHAR"
-                #Didnt check if the char is already assign to a value
+                    tokenValue = None
+
+                else:
+                    tokenValueType = "NUMBER"
+                    tokenValue = valueOrType
                 
             elif instruction.startswith("somar") or instruction.startswith("subtrair") or instruction.startswith("multiplicar") or instruction.startswith("dividir"):
                 #Takes a list inside tokenValue, regardless of it being a number or a var, it also stores the var to store the result to
@@ -104,7 +102,7 @@ def tokenize():
 
                 parts = instruction.split(" ")
                 # Slice from index 1 (skips 'se') up to the second-to-last element
-                condition = " ".join(parts[2:])
+                condition = " ".join(parts[1:])
                 
                 tokenValue = condition
 
@@ -120,12 +118,16 @@ def tokenize():
 
                     parts = instruction.split(" ")
                     # Slice from index 1 (skips 'se') up to the second-to-last element
-                    condition = " ".join(parts[1:])
+                    condition = " ".join(parts[2:])
                                     
                     tokenValue = condition
 
                 else:
                     tokenName = "senao"
+
+            elif instruction.startswith("fim se"):
+                tokenType = "KEYWORD"
+                tokenName = "fim se"
 
 
 

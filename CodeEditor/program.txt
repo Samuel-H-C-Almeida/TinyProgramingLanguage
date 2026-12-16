@@ -1,29 +1,4 @@
-declarar x como numero
-declarar y como numero
-declarar resultado como numero
-
-mostrar "Digite o primeiro numero: "
-ler x
-
-mostrar "\n Digite o segundo numero: "
-ler y
-
-somar x com y para resultado
-mostrar "\nSoma: "
-mostrar resultado
-
-subtrair x com y para resultado
-mostrar "\nSubtracao: "
-mostrar resultado
-
-multiplicar x com y para resultado
-mostrar "\nMultiplicacao: "
-mostrar resultado
-
-dividir x com y para resultado
-mostrar "\nDivisao: "
-mostrar resultado
-
+mostrar "Test Zone!"
 
 
 

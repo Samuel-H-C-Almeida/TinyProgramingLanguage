@@ -4,6 +4,7 @@ import json
 with open("Parser/varData.json", "r") as readVARS:
     declaredVars = json.load(readVARS)
 
+#Var management-----------------
 def getVarType(varName):
     global declaredVars
 
@@ -17,6 +18,42 @@ def getVarValue(varName):
     for var in declaredVars:
         if var["name"] == varName:
            return var["value"]
+
+
+#If..Then..Else Management ----------
+def convertCondition(condition): #Following this example: [se] x for maior igual que 12
+    condition = condition.split()
+
+    firstPart = condition[0] #x
+    lastPart = condition[len(condition)-1] #12
+    symbol = condition[2] #in this case is "maior" but it has "igual" after it
+
+    if len(condition) == 5: #Doenst have "igual"
+        match symbol:
+            case "maior":
+                symbol = ">"
+                
+            case "menor":
+                symbol = "<"
+                
+            case "igual":
+                symbol = "=="
+
+            case "diferente":
+                symbol = "!="
+
+    else:
+        match symbol:
+            case "maior":
+                symbol = ">="
+                
+            case "menor":
+                symbol = "<="
+
+    return f"{firstPart} {symbol} {lastPart}"
+
+    
+
 """
 def changeVarValue(varName, value):
     global declaredVars
@@ -118,6 +155,26 @@ def convert():
                     varToStoreTheResult = token["value"][2].strip()
 
                     cFile.write(f"\n\t{varToStoreTheResult} = {firstNumber} / {secondNumber};")
+
+                case "se":
+                    condition = convertCondition(token["value"])
+                    
+
+                    cFile.write(f"\n\tif ({condition})\n\t{{")
+
+                case "senao":
+                    cFile.write(f"\n\t}}")
+                    cFile.write(f"\n\telse\n\t{{")
+
+                case "senao se":
+                    condition = convertCondition(token["value"])
+
+                    cFile.write(f"\n\t}}")
+                    cFile.write(f"\n\telse if ({condition})\n\t{{")
+
+                case "fim se":
+                    cFile.write("\n\t}")
+
                 
                
                 
