@@ -34,4 +34,3 @@ def checkErrors():
     with open("Parser/varData.json", "w") as varData:
         json.dump(declaredVars, varData, indent=2)
 checkErrors()
-            
